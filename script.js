@@ -43,16 +43,16 @@ const hudPraise = document.getElementById('hudPraise');
 const hudFill = document.getElementById('hudFill');
 const hudProgressBar = document.getElementById('hudProgressBar');
 
-const TOTAL_QUESTIONS = 11;
+const TOTAL_QUESTIONS = 12;
 
 const PROGRESS_PRAISES = [
   { min: 0, text: '시작이 반! 벌써 멋지다 ⚡️' },
   { min: 1, text: '첫 칸 채웠다! 기세 너무 좋은데요?! 👏' },
   { min: 3, text: '오, 술술 잘 쓰시네요! 아주 칭찬해 🤓' },
-  { min: 5, text: '벌써 절반 가까이! 집중력 최고다 🔥' },
-  { min: 7, text: '와, 진짜 꾸준하다! 조금만 더 힘내요 ⚡️' },
-  { min: 9, text: '거의 다 왔어요! 마지막 칭찬만 고르면 끝 🏆' },
-  { min: 11, text: '11/11 완벽 클리어! 지원서 작성 천재시네요 ❤️' }
+  { min: 6, text: '벌써 절반 돌파! 집중력 최고다 🔥' },
+  { min: 8, text: '와, 진짜 꾸준하다! 조금만 더 힘내요 ⚡️' },
+  { min: 10, text: '거의 다 왔어요! 마지막 칭찬만 고르면 끝 🏆' },
+  { min: 12, text: '12/12 완벽 클리어! 지원서 작성 천재시네요 ❤️' }
 ];
 
 const TEXT_FIELDS = [
@@ -60,6 +60,7 @@ const TEXT_FIELDS = [
   { id: 'q2_age_birth', block: 'q2' },
   { id: 'q3_school_major', block: 'q3' },
   { id: 'q4_region', block: 'q4' },
+  { id: 'q_contact', block: 'q_contact' },
   { id: 'q10_story', block: 'q10' }
 ];
 
@@ -216,6 +217,7 @@ function validateForm() {
     q2: '나이와 출생연도를 입력해 주세요!',
     q3: '학교·전공·학년 (또는 휴학/졸업 여부)을 입력해 주세요!',
     q4: '거주 지역을 알려주세요!',
+    q_contact: '연락처(전화번호 또는 카카오톡 ID)를 입력해 주세요!',
     q10: '지원 동기와 기대하는 점을 한 줄이라도 적어주세요!'
   };
 
@@ -294,6 +296,7 @@ function collectApplicationPayload() {
   const ageBirth = document.getElementById('q2_age_birth').value.trim();
   const schoolMajor = document.getElementById('q3_school_major').value.trim();
   const region = document.getElementById('q4_region').value.trim();
+  const contact = document.getElementById('q_contact').value.trim();
 
   const studyTopics = getGroupValuesArray('q5_study_topic', 'q5_study_topic_other');
   const studyTopicOther = document.getElementById('q5_study_topic_other').value.trim();
@@ -312,6 +315,7 @@ function collectApplicationPayload() {
     ageBirth,
     schoolMajor,
     region,
+    contact,
     studyTopics,
     studyTopicsText: studyTopics.join(', '),
     studyTopicOther,
@@ -335,6 +339,7 @@ function collectApplicationPayload() {
     `- 나이/출생연도: ${ageBirth}`,
     `- 학교/전공/학년: ${schoolMajor}`,
     `- 거주 지역: ${region}`,
+    `- 연락처: ${contact}`,
     '',
     '02. 공부 스타일',
     `- 주로 하는 공부: ${firestoreData.studyTopicsText}`,
@@ -362,6 +367,7 @@ function encodeFormDataForNetlify(data) {
   params.append('q2_age_birth', data.ageBirth);
   params.append('q3_school_major', data.schoolMajor);
   params.append('q4_region', data.region);
+  params.append('contact', data.contact);
   params.append('q5_study_topic', data.studyTopicsText);
   params.append('q5_study_topic_other', data.studyTopicOther);
   params.append('q6_study_style', data.studyStylesText);

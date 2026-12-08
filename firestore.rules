@@ -9,6 +9,8 @@ service cloud.firestore {
                     && request.resource.data.ageBirth is string
                     && request.resource.data.schoolMajor is string
                     && request.resource.data.region is string
+                    && request.resource.data.contact is string
+                    && request.resource.data.contact.size() > 0
                     && request.resource.data.story is string
                     && request.resource.data.bonusPraise is string;
 

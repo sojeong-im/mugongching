@@ -817,6 +817,15 @@ textarea {
   word-break: keep-all;
 }
 
+.app-card__contact {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--neon-core);
+  word-break: break-all;
+}
+
 .app-card__tags {
   display: flex;
   flex-wrap: wrap;
@@ -1006,8 +1015,18 @@ textarea {
 
 .detail-meta-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(2, 1fr);
   gap: 10px;
+}
+
+.detail-meta-item--contact {
+  border-color: rgba(200, 255, 46, 0.3);
+  background: rgba(200, 255, 46, 0.06);
+}
+
+.detail-meta-item--contact strong {
+  font-family: var(--font-mono);
+  color: var(--neon-core);
 }
 
 .detail-meta-item {

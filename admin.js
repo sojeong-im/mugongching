@@ -42,6 +42,7 @@ const detailReceipt = document.getElementById('detailReceipt');
 const detailName = document.getElementById('detailName');
 const detailTime = document.getElementById('detailTime');
 const detailAgeBirth = document.getElementById('detailAgeBirth');
+const detailContact = document.getElementById('detailContact');
 const detailSchool = document.getElementById('detailSchool');
 const detailRegion = document.getElementById('detailRegion');
 const detailTopics = document.getElementById('detailTopics');
@@ -117,6 +118,7 @@ function formatApplicationText(app) {
     `- 나이/출생연도: ${app.ageBirth}`,
     `- 학교/전공/학년: ${app.schoolMajor}`,
     `- 거주 지역: ${app.region}`,
+    `- 연락처: ${app.contact || '-'}`,
     '',
     '02. 공부 스타일',
     `- 주로 하는 공부: ${app.studyTopicsText || app.studyTopics.join(', ')}`,
@@ -340,6 +342,7 @@ function getFilteredApplications() {
       app.id,
       app.name,
       app.ageBirth,
+      app.contact,
       app.schoolMajor,
       app.region,
       app.studyTopicsText,
@@ -412,6 +415,7 @@ function renderList() {
               <span class="app-card__age">${escapeHtml(app.ageBirth)}</span>
             </div>
             <p class="app-card__school">${escapeHtml(app.schoolMajor)} · ${escapeHtml(app.region)}</p>
+            <p class="app-card__contact">📞 ${escapeHtml(app.contact || '미기재')}</p>
           </div>
 
           <div class="app-card__tags">
@@ -566,6 +570,7 @@ function openDetailModal(id) {
   detailName.textContent = app.name || '이름 없음';
   detailTime.textContent = `제출 일시: ${formatDate(app)}`;
   detailAgeBirth.textContent = app.ageBirth || '-';
+  detailContact.textContent = app.contact || '-';
   detailSchool.textContent = app.schoolMajor || '-';
   detailRegion.textContent = app.region || '-';
   detailTopics.textContent = app.studyTopicsText || app.studyTopics.join(', ') || '-';
@@ -660,6 +665,7 @@ exportCsvBtn.addEventListener('click', () => {
     '상태',
     '제출일시',
     '이름',
+    '연락처',
     '나이/출생연도',
     '학교/전공/학년',
     '거주지역',
@@ -681,6 +687,7 @@ exportCsvBtn.addEventListener('click', () => {
         app.status,
         formatDate(app),
         app.name,
+        app.contact || '',
         app.ageBirth,
         app.schoolMajor,
         app.region,

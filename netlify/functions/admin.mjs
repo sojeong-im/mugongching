@@ -163,6 +163,7 @@ function decodeDocument(doc) {
     ageBirth: data.ageBirth || '',
     schoolMajor: data.schoolMajor || '',
     region: data.region || '',
+    contact: data.contact || '',
     studyTopics: Array.isArray(data.studyTopics) ? data.studyTopics : [],
     studyTopicsText: data.studyTopicsText || '',
     studyStyles: Array.isArray(data.studyStyles) ? data.studyStyles : [],

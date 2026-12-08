@@ -31,9 +31,9 @@
           <span class="neon-dot"></span>무공칭 2기 지원서
         </span>
         <span class="progress-hud__praise" id="hudPraise">시작이 반! 벌써 멋지다 ⚡️</span>
-        <span class="progress-hud__count" id="hudCount">0 / 11</span>
+        <span class="progress-hud__count" id="hudCount">0 / 12</span>
       </div>
-      <div class="progress-hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="11" aria-valuenow="0" id="hudProgressBar">
+      <div class="progress-hud__track" role="progressbar" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" id="hudProgressBar">
         <div class="progress-hud__fill" id="hudFill"></div>
       </div>
     </div>
@@ -337,6 +337,29 @@
               </div>
               <p class="field-error" role="alert"></p>
             </div>
+
+            <!-- Q5 Contact -->
+            <div class="question-block" data-question="q_contact">
+              <label for="q_contact" class="q-label">
+                <span class="q-num">5.</span>
+                <span>연락처를 알려주세요.</span>
+                <span class="q-req" aria-label="필수">*</span>
+              </label>
+              <p class="q-helper">(합격 안내 및 단톡방 초대를 위해 전화번호 또는 카카오톡 ID를 정확히 적어주세요)</p>
+              <div class="input-wrap">
+                <input
+                  type="text"
+                  id="q_contact"
+                  name="contact"
+                  class="retro-input"
+                  placeholder="예: 010-1234-5678 또는 카톡 ID: mugong123"
+                  autocomplete="tel"
+                  required
+                />
+                <span class="input-status" aria-hidden="true">✓</span>
+              </div>
+              <p class="field-error" role="alert"></p>
+            </div>
           </div>
         </fieldset>
 
@@ -352,10 +375,10 @@
           </div>
 
           <div class="question-stack">
-            <!-- Q5 -->
+            <!-- Q6 -->
             <div class="question-block" data-question="q5" data-type="checkbox-group" data-group="q5_study_topic">
               <div class="q-label">
-                <span class="q-num">5.</span>
+                <span class="q-num">6.</span>
                 <span>요즘 주로 어떤 공부를 하고 있나요?</span>
                 <span class="q-req" aria-label="필수">*</span>
                 <span class="q-multi">복수 선택 가능</span>
@@ -404,10 +427,10 @@
               <p class="field-error" role="alert"></p>
             </div>
 
-            <!-- Q6 -->
+            <!-- Q7 -->
             <div class="question-block" data-question="q6" data-type="checkbox-group" data-group="q6_study_style">
               <div class="q-label">
-                <span class="q-num">6.</span>
+                <span class="q-num">7.</span>
                 <span>평소 혼자 공부할 때 나의 모습은 어떤가요?</span>
                 <span class="q-req" aria-label="필수">*</span>
                 <span class="q-multi">복수 선택 가능</span>
@@ -456,10 +479,10 @@
               <p class="field-error" role="alert"></p>
             </div>
 
-            <!-- Q7 -->
+            <!-- Q8 -->
             <div class="question-block" data-question="q7" data-type="checkbox-group" data-group="q7_study_need">
               <div class="q-label">
-                <span class="q-num">7.</span>
+                <span class="q-num">8.</span>
                 <span>공부할 때 가장 필요한 것은 무엇인가요?</span>
                 <span class="q-req" aria-label="필수">*</span>
                 <span class="q-multi">복수 선택 가능</span>
@@ -522,10 +545,10 @@
           </div>
 
           <div class="question-stack">
-            <!-- Q8 -->
+            <!-- Q9 -->
             <div class="question-block" data-question="q8" data-type="radio-group" data-group="q8_offline_study">
               <div class="q-label">
-                <span class="q-num">8.</span>
+                <span class="q-num">9.</span>
                 <span>정기 대면 스터디에 월 2회 이상 참여할 수 있나요?</span>
                 <span class="q-req" aria-label="필수">*</span>
               </div>
@@ -554,10 +577,10 @@
               <p class="field-error" role="alert"></p>
             </div>
 
-            <!-- Q9 -->
+            <!-- Q10 -->
             <div class="question-block" data-question="q9" data-type="radio-group" data-group="q9_kakao_cert">
               <div class="q-label">
-                <span class="q-num">9.</span>
+                <span class="q-num">10.</span>
                 <span>카카오톡 공부 인증에 주 3회 이상 참여할 수 있나요?</span>
                 <span class="q-req" aria-label="필수">*</span>
               </div>
@@ -595,10 +618,10 @@
           </div>
 
           <div class="question-stack">
-            <!-- Q10 -->
+            <!-- Q11 -->
             <div class="question-block" data-question="q10">
               <label for="q10_story" class="q-label">
-                <span class="q-num">10.</span>
+                <span class="q-num">11.</span>
                 <span>무공칭에 지원하게 된 이유와 함께하고 싶은 활동, 기대하는 점을 자유롭게 적어주세요!</span>
                 <span class="q-req" aria-label="필수">*</span>
               </label>
