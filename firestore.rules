@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /applications/{applicationId} {
+      // 지원서 제출(create) 허용 + 최소 필수 필드 검증
+      allow create: if request.resource.data.name is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.ageBirth is string
+                    && request.resource.data.schoolMajor is string
+                    && request.resource.data.region is string
+                    && request.resource.data.story is string
+                    && request.resource.data.bonusPraise is string;
+
+      // 개인정보 보호: 외부 읽기·수정·삭제 차단 (Firebase Console에서 열람)
+      allow read, update, delete: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
