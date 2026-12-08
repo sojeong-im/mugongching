@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>⚡️ 무공칭 2기 운영진 관리자</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hahmlet:wght@500;700;800&family=JetBrains+Mono:wght@500;700&family=Song+Myung&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+
+  <link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--lime" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--mahogany" aria-hidden="true"></div>
+
+  <!-- ==================== LOGIN VIEW ==================== -->
+  <section class="login-shell" id="loginView">
+    <div class="login-card">
+      <div class="login-card__topbar">
+        <span class="rec-indicator"><span class="rec-dot"></span>ADMIN CONSOLE</span>
+        <span class="mono-code">MGC-02 // PRIVATE</span>
+      </div>
+
+      <div class="login-card__body">
+        <div class="login-thumb">
+          <img src="assets/poster.jpg" alt="무공칭 2기 포스터" />
+        </div>
+        <h1 class="login-title"><span class="neon-text">무공칭</span> 2기 관리자</h1>
+        <p class="login-desc">운영진 비밀번호를 입력하면 Firestore에 접수된<br />2기 지원서를 실시간으로 확인·관리할 수 있습니다.</p>
+
+        <form id="loginForm" class="login-form">
+          <label for="adminPassword" class="sr-only">운영진 비밀번호</label>
+          <div class="pw-wrap">
+            <input
+              type="password"
+              id="adminPassword"
+              class="admin-input"
+              placeholder="운영진 비밀번호 입력"
+              autocomplete="current-password"
+              required
+            />
+            <button type="button" class="pw-toggle" id="pwToggleBtn" aria-label="비밀번호 표시 전환">보기</button>
+          </div>
+          <p class="login-error" id="loginError" role="alert"></p>
+          <button type="submit" class="btn btn--primary btn--full" id="loginSubmitBtn">
+            ⚡️ 관리자 입장하기
+          </button>
+        </form>
+
+        <a href="/" class="back-link">← 무공칭 2기 지원서 페이지로 돌아가기</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== DASHBOARD VIEW ==================== -->
+  <div class="dashboard-shell" id="dashboardView" hidden>
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="topbar__brand">
+          <a href="/admin" class="brand-lockup">
+            <span class="brand-bolt">⚡️</span>
+            <div>
+              <strong>무공칭 2기 관리자</strong>
+              <span class="live-pill"><span class="rec-dot"></span>FIRESTORE LIVE</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="topbar__actions">
+          <a href="/" target="_blank" rel="noopener noreferrer" class="btn btn--ghost btn--sm">지원서 보기 ↗</a>
+          <button type="button" class="btn btn--ghost btn--sm" id="exportCsvBtn">📥 엑셀(CSV)</button>
+          <button type="button" class="btn btn--ghost btn--sm" id="refreshBtn">↻ 새로고침</button>
+          <button type="button" class="btn btn--danger-ghost btn--sm" id="logoutBtn">로그아웃</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="dash-main">
+      <!-- KPI Summary Cards -->
+      <section class="kpi-grid" aria-label="지원 현황 요약">
+        <article class="kpi-card kpi-card--total">
+          <div class="kpi-card__top">
+            <span class="kpi-label">총 지원자</span>
+            <span class="kpi-sub">정원 10명 기준</span>
+          </div>
+          <div class="kpi-value" id="kpiTotal">0<small>명</small></div>
+          <div class="kpi-bar">
+            <div class="kpi-bar__fill" id="kpiTotalBar"></div>
+          </div>
+        </article>
+
+        <article class="kpi-card kpi-card--pass">
+          <div class="kpi-card__top">
+            <span class="kpi-label">합격 확정</span>
+            <span class="kpi-tag kpi-tag--pass">PASS</span>
+          </div>
+          <div class="kpi-value" id="kpiPass">0<small>명</small></div>
+          <p class="kpi-hint" id="kpiPassHint">아직 확정된 인원이 없습니다</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-label">검토 대기</span>
+            <span class="kpi-tag">접수 · 검토중</span>
+          </div>
+          <div class="kpi-value" id="kpiPending">0<small>명</small></div>
+          <p class="kpi-hint" id="kpiPendingHint">새로 들어온 지원서를 확인해 보세요</p>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-card__top">
+            <span class="kpi-label">주말 대면 가능</span>
+            <span class="kpi-tag">월 2회 이상</span>
+          </div>
+          <div class="kpi-value" id="kpiOffline">0<small>%</small></div>
+          <p class="kpi-hint" id="kpiOfflineHint">가능 응답 0명</p>
+        </article>
+      </section>
+
+      <!-- Quick Insights -->
+      <section class="insights-grid" aria-label="지원자 통계 인사이트">
+        <article class="insight-card">
+          <h2 class="insight-card__title">📚 주요 공부 분야 분포</h2>
+          <div class="insight-pills" id="topicStats">
+            <span class="muted-text">지원서가 쌓이면 자동 집계됩니다</span>
+          </div>
+        </article>
+
+        <article class="insight-card insight-card--gold">
+          <h2 class="insight-card__title">🏆 가장 받고 싶은 칭찬 TOP</h2>
+          <div class="insight-praise" id="praiseStats">
+            <span class="muted-text">지원서가 쌓이면 자동 집계됩니다</span>
+          </div>
+        </article>
+      </section>
+
+      <!-- Toolbar: Status Filter + Search -->
+      <section class="toolbar" aria-label="검색 및 필터">
+        <div class="filter-tabs" id="statusFilterTabs" role="tablist">
+          <button type="button" class="filter-tab is-active" data-status="전체" role="tab" aria-selected="true">
+            전체 <span class="tab-count" data-count="전체">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="접수완료" role="tab">
+            접수완료 <span class="tab-count" data-count="접수완료">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="검토중" role="tab">
+            검토중 <span class="tab-count" data-count="검토중">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="합격" role="tab">
+            합격 <span class="tab-count" data-count="합격">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="보류" role="tab">
+            보류 <span class="tab-count" data-count="보류">0</span>
+          </button>
+          <button type="button" class="filter-tab" data-status="불합격" role="tab">
+            불합격 <span class="tab-count" data-count="불합격">0</span>
+          </button>
+        </div>
+
+        <div class="search-box">
+          <span class="search-box__icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            class="search-input"
+            placeholder="이름, 학교, 전공, 지역, 공부 분야, 지원 동기 검색..."
+          />
+        </div>
+      </section>
+
+      <!-- Applications List -->
+      <section class="list-section" aria-label="지원서 목록">
+        <div class="list-meta">
+          <span id="resultCountText">지원서 0건</span>
+          <span class="list-meta__hint" id="lastSyncText"></span>
+        </div>
+
+        <div id="loadingState" class="empty-box" hidden>
+          <div class="spinner"></div>
+          <p>Firestore에서 지원서를 불러오는 중입니다...</p>
+        </div>
+
+        <div id="emptyState" class="empty-box" hidden>
+          <p class="empty-box__icon">🤓</p>
+          <h3 id="emptyTitle">아직 접수된 지원서가 없습니다</h3>
+          <p id="emptyDesc">지원서 페이지에서 신청이 들어오면 이곳에 바로 표시됩니다!</p>
+        </div>
+
+        <div class="app-list" id="applicationsList"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- ==================== DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="detailModal" hidden role="dialog" aria-modal="true" aria-labelledby="detailName">
+    <div class="detail-modal">
+      <div class="detail-modal__header">
+        <div>
+          <span class="mono-badge" id="detailReceipt">#000000</span>
+          <h2 class="detail-modal__title" id="detailName">지원자 이름</h2>
+          <p class="detail-modal__time" id="detailTime"></p>
+        </div>
+        <button type="button" class="icon-close" id="closeDetailBtn" aria-label="닫기">✕</button>
+      </div>
+
+      <div class="detail-modal__body">
+        <!-- Quick Basic Info Strip -->
+        <div class="detail-meta-grid">
+          <div class="detail-meta-item">
+            <span>나이 · 출생연도</span>
+            <strong id="detailAgeBirth">-</strong>
+          </div>
+          <div class="detail-meta-item">
+            <span>학교 · 전공 · 학년</span>
+            <strong id="detailSchool">-</strong>
+          </div>
+          <div class="detail-meta-item">
+            <span>거주 지역</span>
+            <strong id="detailRegion">-</strong>
+          </div>
+        </div>
+
+        <!-- Study Style -->
+        <div class="detail-section">
+          <h3>02. 공부 스타일</h3>
+          <dl class="detail-dl">
+            <div>
+              <dt>요즘 주로 하는 공부</dt>
+              <dd id="detailTopics">-</dd>
+            </div>
+            <div>
+              <dt>혼자 공부할 때 나의 모습</dt>
+              <dd id="detailStyles">-</dd>
+            </div>
+            <div>
+              <dt>공부할 때 가장 필요한 것</dt>
+              <dd id="detailNeeds">-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Participation -->
+        <div class="detail-section">
+          <h3>03. 활동 참여</h3>
+          <dl class="detail-dl detail-dl--two">
+            <div>
+              <dt>정기 대면 스터디 (월 2회 이상)</dt>
+              <dd id="detailOffline">-</dd>
+            </div>
+            <div>
+              <dt>카톡방 공부 인증 (주 3회 이상)</dt>
+              <dd id="detailKakao">-</dd>
+            </div>
+          </dl>
+        </div>
+
+        <!-- Story -->
+        <div class="detail-section">
+          <h3>04. 무공칭 이야기</h3>
+          <div class="detail-story" id="detailStory">-</div>
+        </div>
+
+        <!-- Bonus Praise -->
+        <div class="detail-section detail-section--gold">
+          <h3>BONUS 🏆 가장 받고 싶은 칭찬</h3>
+          <p class="detail-praise" id="detailPraise">-</p>
+        </div>
+
+        <!-- Admin Controls (Status + Memo) -->
+        <div class="detail-admin-box">
+          <div class="detail-admin-row">
+            <label for="detailStatusSelect">진행 상태</label>
+            <select id="detailStatusSelect" class="status-select">
+              <option value="접수완료">접수완료</option>
+              <option value="검토중">검토중</option>
+              <option value="합격">합격</option>
+              <option value="보류">보류</option>
+              <option value="불합격">불합격</option>
+            </select>
+          </div>
+
+          <div class="detail-memo-wrap">
+            <label for="detailMemoInput">운영진 메모 (지원자에게 보이지 않음)</label>
+            <textarea
+              id="detailMemoInput"
+              class="memo-textarea"
+              rows="3"
+              placeholder="면접/합격 안내 여부, 특이사항 등을 자유롭게 기록하세요."
+            ></textarea>
+          </div>
+
+          <div class="detail-actions">
+            <button type="button" class="btn btn--primary" id="saveDetailBtn">💾 상태·메모 저장</button>
+            <button type="button" class="btn btn--ghost" id="copyDetailBtn">📋 지원서 복사</button>
+            <button type="button" class="btn btn--danger-ghost" id="deleteDetailBtn">🗑 삭제</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+</html>
